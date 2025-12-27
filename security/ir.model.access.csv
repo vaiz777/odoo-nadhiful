@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_od_vehicle,access_od_vehicle,model_od_vehicle,base.group_user,1,1,1,1
+access_od_contract,access_od_contract,model_od_contract,base.group_user,1,1,1,1
+access_od_contract_document,access_od_contract_document,model_od_contract_document,base.group_user,1,1,1,1
+access_contract_report_wizard,access_contract_report_wizard,model_contract_report_wizard,base.group_user,1,1,1,1
+access_contract_dashboard,access_contract_dashboard,model_contract_dashboard,base.group_user,1,0,0,0
+access_contract_dashboard_transient,access_contract_dashboard_transient,model_contract_dashboard_transient,base.group_user,1,1,1,1

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="od_rental_management.ContractDashboard" owl="1">
+        <div class="o_contract_dashboard">
+            <div class="container-fluid">
+                <h2>Contracts Dashboard</h2>
+                <canvas id="contractChart" style="height: 400px;"></canvas>
+            </div>
+        </div>
+    </t>
+</templates>

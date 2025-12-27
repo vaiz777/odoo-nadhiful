@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Report Action -->
+    <record id="action_report_contract" model="ir.actions.report">
+        <field name="name">Contract Report</field>
+        <field name="model">contract.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">od_rental_management.report_contract_template</field>
+        <field name="report_file">od_rental_management.report_contract_template</field>
+        <field name="binding_model_id" ref="model_contract_report_wizard"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Report Template -->
+    <template id="report_contract_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2 class="text-center">Contract Report</h2>
+                    <div class="text-center mb-3">
+                        <strong>Period: </strong>
+                        <span t-esc="date_from"/> to <span t-esc="date_to"/>
+                    </div>
+
+                    <t t-foreach="report_data" t-as="data">
+                        <!-- Row 1: Vehicle and Driver -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <table class="table table-sm table-bordered">
+                                    <thead style="background-color: #875A7B; color: white;">
+                                        <tr>
+                                            <th width="40%">Vehicle</th>
+                                            <th width="30%">License Plate</th>
+                                            <th width="30%">Driver</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong t-esc="data['vehicle_name']"/></td>
+                                            <td t-esc="data['license_plate']"/>
+                                            <td t-esc="data['driver_name']"/>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Contracts History (Sub-table) -->
+                        <div class="row">
+                            <div class="col-12">
+                                <table class="table table-sm table-bordered">
+                                    <thead style="background-color: #f0f0f0;">
+                                        <tr>
+                                            <th>Contract Number</th>
+                                            <th>Customer</th>
+                                            <th>Start Date</th>
+                                            <th>End Date</th>
+                                            <th class="text-right">Price</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-if="data['contracts']">
+                                            <tr t-foreach="data['contracts']" t-as="contract">
+                                                <td t-esc="contract.name"/>
+                                                <td t-esc="contract.customer_id.name"/>
+                                                <td t-esc="contract.start_date"/>
+                                                <td t-esc="contract.end_date"/>
+                                                <td class="text-right">
+                                                    <span t-esc="contract.price" 
+                                                          t-options="{'widget': 'monetary', 'display_currency': contract.currency_id}"/>
+                                                </td>
+                                                <td>
+                                                    <span t-esc="dict(contract._fields['state'].selection).get(contract.state)"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                        <t t-else="">
+                                            <tr>
+                                                <td colspan="6" class="text-center text-muted">
+                                                    No contracts in this period
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </t>
+
+                    <t t-if="not report_data">
+                        <div class="alert alert-info text-center mt-5">
+                            <strong>No data found for the selected period.</strong>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

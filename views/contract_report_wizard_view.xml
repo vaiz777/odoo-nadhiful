@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Wizard Form View -->
+    <record id="view_contract_report_wizard_form" model="ir.ui.view">
+        <field name="name">contract.report.wizard.form</field>
+        <field name="model">contract.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Contract Report">
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                    </group>
+                    <group>
+                        <field name="date_to"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Print Report" 
+                            name="action_print_report" 
+                            type="object" 
+                            class="btn-primary"/>
+                    <button string="View Report" 
+                            name="action_view_report" 
+                            type="object" 
+                            class="btn-secondary"/>
+                    <button string="Cancel" 
+                            class="btn-secondary" 
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Wizard Action -->
+    <record id="action_contract_report_wizard" model="ir.actions.act_window">
+        <field name="name">Contract Report</field>
+        <field name="res_model">contract.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem id="menu_contract_reports"
+              name="Reports"
+              parent="menu_rental_root"
+              sequence="50"/>
+    
+    <menuitem id="menu_contract_report_wizard"
+              name="Contract Report"
+              parent="menu_contract_reports"
+              action="action_contract_report_wizard"
+              sequence="10"/>
+
+</odoo>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Root Menu -->
+    <menuitem id="menu_rental_root"
+              name="Rental Management"
+              sequence="10"/>
+    
+    <!-- Vehicles Menu -->
+    <menuitem id="menu_od_vehicle"
+              name="Vehicles"
+              parent="menu_rental_root"
+              action="action_od_vehicle"
+              sequence="10"/>
+    
+    <!-- Contracts Menu - TAMBAHKAN INI -->
+    <menuitem id="menu_od_contract"
+              name="Contracts"
+              parent="menu_rental_root"
+              action="action_od_contract"
+              sequence="20"/>
+    
+    <!-- Drivers Menu (jika ada) -->
+    <menuitem id="menu_od_driver"
+              name="Drivers"
+              parent="menu_rental_root"
+              action="hr.open_view_employee_list_my"
+              sequence="30"/>
+    
+</odoo>
